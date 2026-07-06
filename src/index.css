@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  line-height: 1.5;
+  font-weight: 400;
+  color: #2f3d2a;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #fffdf5;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(124, 197, 63, 0.18) 0, transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(255, 209, 102, 0.25) 0, transparent 32%),
+    radial-gradient(circle at 80% 88%, rgba(255, 107, 157, 0.18) 0, transparent 36%),
+    radial-gradient(circle at 20% 82%, rgba(126, 200, 255, 0.18) 0, transparent 34%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* 防止移动端长按选择 */
+canvas,
+button {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@layer components {
+  .btn-chunky {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3
+      font-display text-lg font-semibold text-white transition-all duration-150
+      shadow-chunky active:translate-y-1 active:shadow-chunkySm
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-grassDeep/30;
+  }
+  .panel-card {
+    @apply rounded-3xl bg-cream/95 shadow-soft ring-2 ring-grassDeep/10
+      backdrop-blur-sm;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm
+      font-bold font-body;
+  }
+}
+
+/* 隐藏滚动条但保留滚动 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
